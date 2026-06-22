@@ -1,0 +1,573 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02C6C9FD268F0EFBE7E632BA /* GinkoShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0459A9596ABCB46F20EC07 /* GinkoShortcuts.swift */; };
+		065E2738F26BF84EE3DF0427 /* MusicDomain in Frameworks */ = {isa = PBXBuildFile; productRef = EC00FD2B9B62F391C9A3EA09 /* MusicDomain */; };
+		17E65AA8776AB428D461D6B7 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2E7CE740800285DAE803473 /* AppStore.swift */; };
+		181F961231DD20A01DD4B0C8 /* ApplePlatform in Frameworks */ = {isa = PBXBuildFile; productRef = 00A2D5FBE021E4DF8D965806 /* ApplePlatform */; };
+		2AD1E9B14B70C30ABDE29A1F /* MusicSource in Frameworks */ = {isa = PBXBuildFile; productRef = BAA0F960D56F69C65D2EEDF7 /* MusicSource */; };
+		30F3B74BDA7D6A069E60FD50 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2E7CE740800285DAE803473 /* AppStore.swift */; };
+		362129F26EC1E253F31B98F5 /* DownloadCore in Frameworks */ = {isa = PBXBuildFile; productRef = 823AC4702E7F1F1EBD8FD9E1 /* DownloadCore */; };
+		3830910F4AC62E8FB33B584D /* GinkoMusicUI in Frameworks */ = {isa = PBXBuildFile; productRef = 47D2B1FCA7970CF6D4C96154 /* GinkoMusicUI */; };
+		3E3333C9B086E2D71C11233E /* SystemRoutePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C880A79C2B13009F928B3218 /* SystemRoutePicker.swift */; };
+		441A2F52C404C8A8E916D18A /* MusicDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 461CA88BC9F9CA4677006A77 /* MusicDomain */; };
+		44B95DD681A73D640B9E9710 /* LibraryScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E5481720DC713E39CF1732A /* LibraryScreens.swift */; };
+		52CF2E138F9E1CB0DAC3856B /* BackupCore in Frameworks */ = {isa = PBXBuildFile; productRef = B0173F58710ED9CDFFABC66B /* BackupCore */; };
+		561913C7F567B61E08DA4F28 /* GinkoMusicMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98768D0E9865E0A9D76E4548 /* GinkoMusicMacApp.swift */; };
+		59CEE2748730542C6F77C11D /* GinkoShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0459A9596ABCB46F20EC07 /* GinkoShortcuts.swift */; };
+		5DE86D4A4E09FF5170F66093 /* PlayerCore in Frameworks */ = {isa = PBXBuildFile; productRef = D75DDB52303CFAAE5AFCADA4 /* PlayerCore */; };
+		651CE476BD38B2CCAD74E0DD /* ApplePlatform in Frameworks */ = {isa = PBXBuildFile; productRef = 907D3A207A115E44F5699080 /* ApplePlatform */; };
+		703DF3EBCA51D0CD3CCA183A /* GinkoMusicUI in Frameworks */ = {isa = PBXBuildFile; productRef = 73A12E5215CBA31D9BAB0CD9 /* GinkoMusicUI */; };
+		709224442CE630B2355A9A3D /* BackupCore in Frameworks */ = {isa = PBXBuildFile; productRef = 03997FE5E5CA5DC5166F84E5 /* BackupCore */; };
+		9914FAAC66AF9ED6B74876CF /* ImportCore in Frameworks */ = {isa = PBXBuildFile; productRef = F1A7AFA0C4DF01665CB947A1 /* ImportCore */; };
+		A5C161C04D2F759EC0BC3FBA /* LibraryCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5E29E3A61FBD9DC9AA015C22 /* LibraryCore */; };
+		A8707912B1B7294CC0D02E5D /* GinkoMusiciOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0591E7F5750BFE62870840FD /* GinkoMusiciOSApp.swift */; };
+		B3DE7237FD319B8681390553 /* SwiftDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06028AAF4F408492ADE863FE /* SwiftDataModels.swift */; };
+		B82C65645CBF63CAA7B4657F /* PlayerCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0938098F97D19B88D3009F46 /* PlayerCore */; };
+		C7696C35FA4DC0DD32142121 /* DownloadCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2ED3C7E17BC77365BF8638BC /* DownloadCore */; };
+		C9EE67334A3B56E84B6574B8 /* LibraryScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E5481720DC713E39CF1732A /* LibraryScreens.swift */; };
+		CC0DCC0778E2769335010F84 /* MusicSource in Frameworks */ = {isa = PBXBuildFile; productRef = 120AC11AE4D8C1B5BCDD7C5D /* MusicSource */; };
+		DDCA5E0DB55398E61E2F85CC /* ImportCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9BA696B477D5B783214C675B /* ImportCore */; };
+		DF481561A90CFB1021CC8C50 /* SwiftDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06028AAF4F408492ADE863FE /* SwiftDataModels.swift */; };
+		E3985BF61E9DC4769CF77850 /* SystemRoutePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C880A79C2B13009F928B3218 /* SystemRoutePicker.swift */; };
+		F7C9239D7A4D1040218BE3BB /* LibraryCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5805D15363D9575FC7771C37 /* LibraryCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0591E7F5750BFE62870840FD /* GinkoMusiciOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GinkoMusiciOSApp.swift; sourceTree = "<group>"; };
+		06028AAF4F408492ADE863FE /* SwiftDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataModels.swift; sourceTree = "<group>"; };
+		3D0459A9596ABCB46F20EC07 /* GinkoShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GinkoShortcuts.swift; sourceTree = "<group>"; };
+		6389559FA4283A7AF599FC0F /* GinkoMusiciOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GinkoMusiciOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E5481720DC713E39CF1732A /* LibraryScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryScreens.swift; sourceTree = "<group>"; };
+		98768D0E9865E0A9D76E4548 /* GinkoMusicMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GinkoMusicMacApp.swift; sourceTree = "<group>"; };
+		B2E7CE740800285DAE803473 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		C7A420C3C75389C7B1612E05 /* ginkomusic-v1 */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "ginkomusic-v1"; path = .; sourceTree = SOURCE_ROOT; };
+		C880A79C2B13009F928B3218 /* SystemRoutePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemRoutePicker.swift; sourceTree = "<group>"; };
+		F6B71ACA83DF0836B7CF929A /* GinkoMusicMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GinkoMusicMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6210D9785F0E93F2A9C5855B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				441A2F52C404C8A8E916D18A /* MusicDomain in Frameworks */,
+				A5C161C04D2F759EC0BC3FBA /* LibraryCore in Frameworks */,
+				5DE86D4A4E09FF5170F66093 /* PlayerCore in Frameworks */,
+				C7696C35FA4DC0DD32142121 /* DownloadCore in Frameworks */,
+				DDCA5E0DB55398E61E2F85CC /* ImportCore in Frameworks */,
+				709224442CE630B2355A9A3D /* BackupCore in Frameworks */,
+				2AD1E9B14B70C30ABDE29A1F /* MusicSource in Frameworks */,
+				3830910F4AC62E8FB33B584D /* GinkoMusicUI in Frameworks */,
+				181F961231DD20A01DD4B0C8 /* ApplePlatform in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9AD928D09CFF9AFB2D35DC1F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				065E2738F26BF84EE3DF0427 /* MusicDomain in Frameworks */,
+				F7C9239D7A4D1040218BE3BB /* LibraryCore in Frameworks */,
+				B82C65645CBF63CAA7B4657F /* PlayerCore in Frameworks */,
+				362129F26EC1E253F31B98F5 /* DownloadCore in Frameworks */,
+				9914FAAC66AF9ED6B74876CF /* ImportCore in Frameworks */,
+				52CF2E138F9E1CB0DAC3856B /* BackupCore in Frameworks */,
+				CC0DCC0778E2769335010F84 /* MusicSource in Frameworks */,
+				703DF3EBCA51D0CD3CCA183A /* GinkoMusicUI in Frameworks */,
+				651CE476BD38B2CCAD74E0DD /* ApplePlatform in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04FA75F1F03CBA756E3D5FA5 = {
+			isa = PBXGroup;
+			children = (
+				C5F5A4BEF125502F29D1231B /* GinkoMusiciOS */,
+				2056CF65CEF6062032B92A54 /* GinkoMusicMac */,
+				8AECED6081D8D5065D6F42B4 /* Packages */,
+				6E891AF8219E86D9854FE36C /* Shared */,
+				25177ED568C83B94DF1A377A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2056CF65CEF6062032B92A54 /* GinkoMusicMac */ = {
+			isa = PBXGroup;
+			children = (
+				98768D0E9865E0A9D76E4548 /* GinkoMusicMacApp.swift */,
+			);
+			name = GinkoMusicMac;
+			path = Apps/GinkoMusicMac;
+			sourceTree = "<group>";
+		};
+		25177ED568C83B94DF1A377A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6389559FA4283A7AF599FC0F /* GinkoMusiciOS.app */,
+				F6B71ACA83DF0836B7CF929A /* GinkoMusicMac.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6E891AF8219E86D9854FE36C /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B2E7CE740800285DAE803473 /* AppStore.swift */,
+				3D0459A9596ABCB46F20EC07 /* GinkoShortcuts.swift */,
+				8E5481720DC713E39CF1732A /* LibraryScreens.swift */,
+				06028AAF4F408492ADE863FE /* SwiftDataModels.swift */,
+				C880A79C2B13009F928B3218 /* SystemRoutePicker.swift */,
+			);
+			name = Shared;
+			path = Apps/Shared;
+			sourceTree = "<group>";
+		};
+		8AECED6081D8D5065D6F42B4 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				C7A420C3C75389C7B1612E05 /* ginkomusic-v1 */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		C5F5A4BEF125502F29D1231B /* GinkoMusiciOS */ = {
+			isa = PBXGroup;
+			children = (
+				0591E7F5750BFE62870840FD /* GinkoMusiciOSApp.swift */,
+			);
+			name = GinkoMusiciOS;
+			path = Apps/GinkoMusiciOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		04359FCFF083F17A7C088FB5 /* GinkoMusiciOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2C74CE70EBF53E58A0C0E3E8 /* Build configuration list for PBXNativeTarget "GinkoMusiciOS" */;
+			buildPhases = (
+				2BDA2FD2FBAA12B0FC606090 /* Sources */,
+				9AD928D09CFF9AFB2D35DC1F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GinkoMusiciOS;
+			packageProductDependencies = (
+				EC00FD2B9B62F391C9A3EA09 /* MusicDomain */,
+				5805D15363D9575FC7771C37 /* LibraryCore */,
+				0938098F97D19B88D3009F46 /* PlayerCore */,
+				823AC4702E7F1F1EBD8FD9E1 /* DownloadCore */,
+				F1A7AFA0C4DF01665CB947A1 /* ImportCore */,
+				B0173F58710ED9CDFFABC66B /* BackupCore */,
+				120AC11AE4D8C1B5BCDD7C5D /* MusicSource */,
+				73A12E5215CBA31D9BAB0CD9 /* GinkoMusicUI */,
+				907D3A207A115E44F5699080 /* ApplePlatform */,
+			);
+			productName = GinkoMusiciOS;
+			productReference = 6389559FA4283A7AF599FC0F /* GinkoMusiciOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		256333C5E23DB0ADD20DE0FB /* GinkoMusicMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 74219298CB058D870AC4BFEC /* Build configuration list for PBXNativeTarget "GinkoMusicMac" */;
+			buildPhases = (
+				F0BB63161B14A7FAB9804F61 /* Sources */,
+				6210D9785F0E93F2A9C5855B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GinkoMusicMac;
+			packageProductDependencies = (
+				461CA88BC9F9CA4677006A77 /* MusicDomain */,
+				5E29E3A61FBD9DC9AA015C22 /* LibraryCore */,
+				D75DDB52303CFAAE5AFCADA4 /* PlayerCore */,
+				2ED3C7E17BC77365BF8638BC /* DownloadCore */,
+				9BA696B477D5B783214C675B /* ImportCore */,
+				03997FE5E5CA5DC5166F84E5 /* BackupCore */,
+				BAA0F960D56F69C65D2EEDF7 /* MusicSource */,
+				47D2B1FCA7970CF6D4C96154 /* GinkoMusicUI */,
+				00A2D5FBE021E4DF8D965806 /* ApplePlatform */,
+			);
+			productName = GinkoMusicMac;
+			productReference = F6B71ACA83DF0836B7CF929A /* GinkoMusicMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8D945679C437548D70FC7AD4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 021939F6FA954DD9151FC0C1 /* Build configuration list for PBXProject "GinkoMusic" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 04FA75F1F03CBA756E3D5FA5;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6E310FFBABBBD215D5D8F9CE /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 25177ED568C83B94DF1A377A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				256333C5E23DB0ADD20DE0FB /* GinkoMusicMac */,
+				04359FCFF083F17A7C088FB5 /* GinkoMusiciOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2BDA2FD2FBAA12B0FC606090 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17E65AA8776AB428D461D6B7 /* AppStore.swift in Sources */,
+				A8707912B1B7294CC0D02E5D /* GinkoMusiciOSApp.swift in Sources */,
+				59CEE2748730542C6F77C11D /* GinkoShortcuts.swift in Sources */,
+				C9EE67334A3B56E84B6574B8 /* LibraryScreens.swift in Sources */,
+				B3DE7237FD319B8681390553 /* SwiftDataModels.swift in Sources */,
+				3E3333C9B086E2D71C11233E /* SystemRoutePicker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0BB63161B14A7FAB9804F61 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30F3B74BDA7D6A069E60FD50 /* AppStore.swift in Sources */,
+				561913C7F567B61E08DA4F28 /* GinkoMusicMacApp.swift in Sources */,
+				02C6C9FD268F0EFBE7E632BA /* GinkoShortcuts.swift in Sources */,
+				44B95DD681A73D640B9E9710 /* LibraryScreens.swift in Sources */,
+				DF481561A90CFB1021CC8C50 /* SwiftDataModels.swift in Sources */,
+				E3985BF61E9DC4769CF77850 /* SystemRoutePicker.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3EAABE7F82F7AFD41BDF660C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5D96584E7888CF86D04CA988 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ginkomusic.mac;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9ECA5192F09CFA9B84067E02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ginkomusic.ios;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9F80618EF39719CDC8795392 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ginkomusic.mac;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		BFC07A2D158DEE3A015FF8CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ginkomusic.ios;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FE0B5DE50AD42DAB8BAC76D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		021939F6FA954DD9151FC0C1 /* Build configuration list for PBXProject "GinkoMusic" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FE0B5DE50AD42DAB8BAC76D2 /* Debug */,
+				3EAABE7F82F7AFD41BDF660C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2C74CE70EBF53E58A0C0E3E8 /* Build configuration list for PBXNativeTarget "GinkoMusiciOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BFC07A2D158DEE3A015FF8CE /* Debug */,
+				9ECA5192F09CFA9B84067E02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		74219298CB058D870AC4BFEC /* Build configuration list for PBXNativeTarget "GinkoMusicMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9F80618EF39719CDC8795392 /* Debug */,
+				5D96584E7888CF86D04CA988 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		6E310FFBABBBD215D5D8F9CE /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		00A2D5FBE021E4DF8D965806 /* ApplePlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ApplePlatform;
+		};
+		03997FE5E5CA5DC5166F84E5 /* BackupCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BackupCore;
+		};
+		0938098F97D19B88D3009F46 /* PlayerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlayerCore;
+		};
+		120AC11AE4D8C1B5BCDD7C5D /* MusicSource */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MusicSource;
+		};
+		2ED3C7E17BC77365BF8638BC /* DownloadCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DownloadCore;
+		};
+		461CA88BC9F9CA4677006A77 /* MusicDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MusicDomain;
+		};
+		47D2B1FCA7970CF6D4C96154 /* GinkoMusicUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GinkoMusicUI;
+		};
+		5805D15363D9575FC7771C37 /* LibraryCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LibraryCore;
+		};
+		5E29E3A61FBD9DC9AA015C22 /* LibraryCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LibraryCore;
+		};
+		73A12E5215CBA31D9BAB0CD9 /* GinkoMusicUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GinkoMusicUI;
+		};
+		823AC4702E7F1F1EBD8FD9E1 /* DownloadCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DownloadCore;
+		};
+		907D3A207A115E44F5699080 /* ApplePlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ApplePlatform;
+		};
+		9BA696B477D5B783214C675B /* ImportCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ImportCore;
+		};
+		B0173F58710ED9CDFFABC66B /* BackupCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BackupCore;
+		};
+		BAA0F960D56F69C65D2EEDF7 /* MusicSource */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MusicSource;
+		};
+		D75DDB52303CFAAE5AFCADA4 /* PlayerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlayerCore;
+		};
+		EC00FD2B9B62F391C9A3EA09 /* MusicDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MusicDomain;
+		};
+		F1A7AFA0C4DF01665CB947A1 /* ImportCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ImportCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 8D945679C437548D70FC7AD4 /* Project object */;
+}

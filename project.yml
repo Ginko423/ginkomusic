@@ -1,0 +1,71 @@
+name: GinkoMusic
+options:
+  bundleIdPrefix: com.ginkomusic
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+packages:
+  GinkoMusicCore:
+    path: .
+targets:
+  GinkoMusiciOS:
+    type: application
+    platform: iOS
+    sources:
+      - Apps/Shared
+      - Apps/GinkoMusiciOS
+    dependencies:
+      - package: GinkoMusicCore
+        product: MusicDomain
+      - package: GinkoMusicCore
+        product: LibraryCore
+      - package: GinkoMusicCore
+        product: PlayerCore
+      - package: GinkoMusicCore
+        product: DownloadCore
+      - package: GinkoMusicCore
+        product: ImportCore
+      - package: GinkoMusicCore
+        product: BackupCore
+      - package: GinkoMusicCore
+        product: MusicSource
+      - package: GinkoMusicCore
+        product: GinkoMusicUI
+      - package: GinkoMusicCore
+        product: ApplePlatform
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ginkomusic.ios
+        INFOPLIST_KEY_UIBackgroundModes: audio
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: 6.0
+  GinkoMusicMac:
+    type: application
+    platform: macOS
+    sources:
+      - Apps/Shared
+      - Apps/GinkoMusicMac
+    dependencies:
+      - package: GinkoMusicCore
+        product: MusicDomain
+      - package: GinkoMusicCore
+        product: LibraryCore
+      - package: GinkoMusicCore
+        product: PlayerCore
+      - package: GinkoMusicCore
+        product: DownloadCore
+      - package: GinkoMusicCore
+        product: ImportCore
+      - package: GinkoMusicCore
+        product: BackupCore
+      - package: GinkoMusicCore
+        product: MusicSource
+      - package: GinkoMusicCore
+        product: GinkoMusicUI
+      - package: GinkoMusicCore
+        product: ApplePlatform
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ginkomusic.mac
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: 6.0
