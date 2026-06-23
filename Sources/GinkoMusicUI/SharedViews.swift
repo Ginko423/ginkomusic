@@ -66,32 +66,49 @@ public struct TrackRow: View {
 public struct MiniPlayerView: View {
     public let track: Track?
     public let isPlaying: Bool
+    public let elapsedTime: TimeInterval
+    public let duration: TimeInterval
     public let togglePlayback: () -> Void
 
-    public init(track: Track?, isPlaying: Bool, togglePlayback: @escaping () -> Void) {
+    public init(
+        track: Track?,
+        isPlaying: Bool,
+        elapsedTime: TimeInterval = 0,
+        duration: TimeInterval = 0,
+        togglePlayback: @escaping () -> Void
+    ) {
         self.track = track
         self.isPlaying = isPlaying
+        self.elapsedTime = elapsedTime
+        self.duration = duration
         self.togglePlayback = togglePlayback
     }
 
     public var body: some View {
-        HStack(spacing: 12) {
-            ArtworkView(url: track?.artworkURL, size: 42)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(track?.displayTitle ?? "未在播放").fontWeight(.semibold).lineLimit(1)
-                Text(track?.displayArtist ?? "选择一首歌曲")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+        VStack(spacing: 7) {
+            HStack(spacing: 12) {
+                ArtworkView(url: track?.artworkURL, size: 42)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(track?.displayTitle ?? "未在播放").fontWeight(.semibold).lineLimit(1)
+                    Text(track?.displayArtist ?? "选择一首歌曲")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                Spacer()
+                Button(action: togglePlayback) {
+                    Image(systemName: isPlaying ? "pause.fill" : "play.fill")
+                        .font(.title3)
+                        .frame(width: 36, height: 36)
+                }
+                .buttonStyle(.plain)
+                .disabled(track == nil)
             }
-            Spacer()
-            Button(action: togglePlayback) {
-                Image(systemName: isPlaying ? "pause.fill" : "play.fill")
-                    .font(.title3)
-                    .frame(width: 36, height: 36)
+            if track != nil {
+                ProgressView(value: min(max(elapsedTime, 0), max(duration, 1)), total: max(duration, 1))
+                    .progressViewStyle(.linear)
+                    .accessibilityLabel("播放进度")
             }
-            .buttonStyle(.plain)
-            .disabled(track == nil)
         }
         .padding(10)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))

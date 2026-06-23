@@ -1,15 +1,13 @@
-import SwiftData
+import GinkoMusicUI
 import SwiftUI
 
 @main
 struct GinkoMusiciOSApp: App {
     @StateObject private var store = AppStore()
-    private let container = try! GinkoModelContainer.make()
 
     var body: some Scene {
         WindowGroup {
             iPhoneRootView(store: store)
-                .modelContainer(container)
         }
     }
 }
@@ -17,20 +15,33 @@ struct GinkoMusiciOSApp: App {
 struct iPhoneRootView: View {
     @ObservedObject var store: AppStore
     @State private var showPlayer = false
+    @State private var selectedTab = 0
+    @State private var libraryPath: [AppStore.LibrarySection] = []
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             NavigationStack { HomeScreen(store: store) }
                 .tabItem { Label("首页", systemImage: "house.fill") }
+                .tag(0)
             NavigationStack { SearchScreen(store: store) }
                 .tabItem { Label("搜索", systemImage: "magnifyingglass") }
-            NavigationStack { LibraryScreen(store: store) }
+                .tag(1)
+            NavigationStack(path: $libraryPath) { LibraryScreen(store: store) }
                 .tabItem { Label("音乐库", systemImage: "square.stack.fill") }
+                .tag(2)
         }
         .safeAreaInset(edge: .bottom) {
-            MiniPlayerView(track: store.currentTrack, isPlaying: store.isPlaying, togglePlayback: store.togglePlayback)
+            if store.currentTrack != nil {
+                MiniPlayerView(
+                    track: store.currentTrack,
+                    isPlaying: store.isPlaying,
+                    elapsedTime: store.playbackTime,
+                    duration: store.playbackDuration,
+                    togglePlayback: store.togglePlayback
+                )
                 .padding(.horizontal)
                 .onTapGesture { showPlayer = true }
+            }
         }
         .sheet(isPresented: $showPlayer) {
             NavigationStack { NowPlayingScreen(store: store) }
@@ -47,9 +58,15 @@ struct iPhoneRootView: View {
         .onReceive(NotificationCenter.default.publisher(for: .openGinkoSection)) { note in
             guard let section = note.object as? String else { return }
             switch section {
-            case "search": break
-            case "downloads": break
-            default: break
+            case "search": selectedTab = 1
+            case "downloads":
+                store.selectedSection = .downloads
+                selectedTab = 2
+                libraryPath = [.downloads]
+            case "recent":
+                selectedTab = 2
+                libraryPath = [.history]
+            default: selectedTab = 0
             }
         }
     }

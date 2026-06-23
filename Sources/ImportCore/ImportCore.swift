@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import MusicDomain
 
@@ -37,5 +38,22 @@ public struct ImportCandidate: Hashable, Sendable {
 public enum DuplicateDetector {
     public static func areDuplicates(_ lhs: ImportCandidate, _ rhs: ImportCandidate) -> Bool {
         lhs.fingerprint == rhs.fingerprint && lhs.fileSize == rhs.fileSize
+    }
+}
+
+public enum FileFingerprint {
+    public static func make(for url: URL) throws -> String {
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        let size = try handle.seekToEnd()
+        try handle.seek(toOffset: 0)
+        let head = try handle.read(upToCount: 256 * 1024) ?? Data()
+        let tailOffset = size > 256 * 1024 ? size - 256 * 1024 : 0
+        try handle.seek(toOffset: tailOffset)
+        let tail = try handle.read(upToCount: 256 * 1024) ?? Data()
+        var material = Data("\(size):".utf8)
+        material.append(head)
+        material.append(tail)
+        return SHA256.hash(data: material).map { String(format: "%02x", $0) }.joined()
     }
 }

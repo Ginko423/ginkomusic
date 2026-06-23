@@ -39,7 +39,7 @@ let package = Package(
             name: "CoreTests",
             dependencies: [
                 "MusicDomain", "LibraryCore", "PlayerCore", "DownloadCore",
-                "ImportCore", "BackupCore", "MusicSource", "GinkoMusicUI"
+                "ImportCore", "BackupCore", "MusicSource", "GinkoMusicUI", "ApplePlatform"
             ],
             path: "Tests/CoreTests"
         )

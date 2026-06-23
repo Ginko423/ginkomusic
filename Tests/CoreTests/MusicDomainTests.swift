@@ -38,5 +38,21 @@ let musicDomainTests: [TestCase] = [
         let second = Track(source: .netease(id: "100"), title: "Renamed")
         try expect(first.source == second.source, "same source ID should compare equal")
         try expect(first.source.stableKey == "netease:100", "stable key should be namespaced")
+    },
+    TestCase(name: "track exposes navigable artist and album entities") {
+        let track = Track(
+            source: .netease(id: "100"),
+            title: "Song",
+            artists: [ArtistReference(id: "7", name: "Artist")],
+            album: AlbumReference(id: "9", title: "Album"),
+            artworkURL: URL(string: "https://example.com/cover.jpg")
+        )
+        try expect(track.linkedArtists.first?.sourceID == "7", "artist links should preserve source IDs")
+        try expect(track.linkedArtists.first?.name == "Artist", "artist links should preserve names")
+        try expect(track.linkedAlbum?.sourceID == "9", "album link should preserve source ID")
+        try expect(track.linkedAlbum?.artists == track.artists, "album link should preserve artist references")
+        try expect(track.linkedAlbum?.artworkURL == track.artworkURL, "album link should reuse track artwork")
+        try expect(track.linkedArtists.first?.id == track.linkedArtists.first?.id, "artist navigation identity should be stable")
+        try expect(track.linkedAlbum?.id == track.linkedAlbum?.id, "album navigation identity should be stable")
     }
 ]

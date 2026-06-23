@@ -36,8 +36,9 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ginkomusic.ios
-        INFOPLIST_KEY_UIBackgroundModes: audio
-        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Apps/GinkoMusiciOS/Info.plist
+        TARGETED_DEVICE_FAMILY: 1
+        GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: 6.0
   GinkoMusicMac:
     type: application
@@ -67,5 +68,6 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ginkomusic.mac
-        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Apps/GinkoMusicMac/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
         SWIFT_VERSION: 6.0

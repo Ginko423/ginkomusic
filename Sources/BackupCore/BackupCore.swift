@@ -22,19 +22,45 @@ public struct MusicBackup: Hashable, Codable, Sendable {
     public var tracks: [Track]
     public var playlists: [Playlist]
     public var history: [PlaybackHistoryEntry]
+    public var favoriteTrackIDs: Set<UUID>
+    public var favoriteArtists: [Artist]
+    public var favoriteAlbums: [Album]
 
     public init(
         schemaVersion: Int = 1,
         createdAt: Date = .now,
         tracks: [Track],
         playlists: [Playlist],
-        history: [PlaybackHistoryEntry]
+        history: [PlaybackHistoryEntry],
+        favoriteTrackIDs: Set<UUID> = [],
+        favoriteArtists: [Artist] = [],
+        favoriteAlbums: [Album] = []
     ) {
         self.schemaVersion = schemaVersion
         self.createdAt = createdAt
         self.tracks = tracks
         self.playlists = playlists
         self.history = history
+        self.favoriteTrackIDs = favoriteTrackIDs
+        self.favoriteArtists = favoriteArtists
+        self.favoriteAlbums = favoriteAlbums
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case schemaVersion, createdAt, tracks, playlists, history, favoriteTrackIDs
+        case favoriteArtists, favoriteAlbums
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
+        createdAt = try container.decode(Date.self, forKey: .createdAt)
+        tracks = try container.decode([Track].self, forKey: .tracks)
+        playlists = try container.decode([Playlist].self, forKey: .playlists)
+        history = try container.decode([PlaybackHistoryEntry].self, forKey: .history)
+        favoriteTrackIDs = try container.decodeIfPresent(Set<UUID>.self, forKey: .favoriteTrackIDs) ?? []
+        favoriteArtists = try container.decodeIfPresent([Artist].self, forKey: .favoriteArtists) ?? []
+        favoriteAlbums = try container.decodeIfPresent([Album].self, forKey: .favoriteAlbums) ?? []
     }
 }
 

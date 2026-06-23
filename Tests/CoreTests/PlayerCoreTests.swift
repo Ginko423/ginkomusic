@@ -17,6 +17,12 @@ let playerCoreTests: [TestCase] = [
         var queue = PlaybackQueue(tracks: [a, b], currentIndex: 1)
         try expect(queue.advance(mode: .repeatAll)?.id == a.id, "repeat all should wrap")
     },
+    TestCase(name: "manual next advances even while repeat one is enabled") {
+        let a = Track(source: .local(fingerprint: "a"), title: "A")
+        let b = Track(source: .local(fingerprint: "b"), title: "B")
+        var queue = PlaybackQueue(tracks: [a, b], currentIndex: 0)
+        try expect(queue.advanceManually(mode: .repeatOne)?.id == b.id, "manual next should not replay the same track")
+    },
     TestCase(name: "sleep timer supports end of track and countdown") {
         let endOfTrack = SleepTimer.endOfTrack
         let countdown = SleepTimer.minutes(30, startedAt: Date(timeIntervalSince1970: 100))

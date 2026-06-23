@@ -7,8 +7,8 @@ enum GinkoShortcutSection: String, AppEnum {
     case downloads
     case recent
 
-    static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "GinkoMusic 页面")
-    static var caseDisplayRepresentations: [GinkoShortcutSection: DisplayRepresentation] = [
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "GinkoMusic 页面")
+    static let caseDisplayRepresentations: [GinkoShortcutSection: DisplayRepresentation] = [
         .home: "首页",
         .search: "搜索",
         .downloads: "已下载",
@@ -17,8 +17,8 @@ enum GinkoShortcutSection: String, AppEnum {
 }
 
 struct OpenGinkoSectionIntent: AppIntent {
-    static var title: LocalizedStringResource = "打开 GinkoMusic 页面"
-    static var openAppWhenRun = true
+    static let title: LocalizedStringResource = "打开 GinkoMusic 页面"
+    static let openAppWhenRun = true
 
     @Parameter(title: "页面")
     var section: GinkoShortcutSection

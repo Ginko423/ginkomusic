@@ -11,9 +11,17 @@ let presentationTests: [TestCase] = [
             title: "Downloaded",
             localFile: .init(relativePath: "d.flac", origin: .download)
         )
-        let snapshot = HomeSnapshot(recentlyPlayed: [recent], recentlyAdded: [added], tracks: [recent, added, downloaded])
-        try expect(snapshot.sections.map(\.title) == ["最近播放", "最近添加", "已下载"], "home should have fixed local sections")
-        try expect(snapshot.sections[2].tracks == [downloaded], "download section should filter local files")
+        let snapshot = HomeSnapshot(
+            recentlyPlayed: [recent],
+            recentlyAdded: [added],
+            favoriteTracks: [recent],
+            tracks: [recent, added, downloaded]
+        )
+        try expect(
+            snapshot.sections.map(\.title) == ["最近播放", "最近添加", "喜欢的歌曲", "已下载"],
+            "home should have fixed local sections"
+        )
+        try expect(snapshot.sections[3].tracks == [downloaded], "download section should filter local files")
     },
     TestCase(name: "search grouping keeps songs artists and albums separate") {
         let track = Track(

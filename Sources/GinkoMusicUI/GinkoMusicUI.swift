@@ -15,10 +15,16 @@ public struct HomeSection: Identifiable, Hashable, Sendable {
 public struct HomeSnapshot: Hashable, Sendable {
     public var sections: [HomeSection]
 
-    public init(recentlyPlayed: [Track], recentlyAdded: [Track], tracks: [Track]) {
+    public init(
+        recentlyPlayed: [Track],
+        recentlyAdded: [Track],
+        favoriteTracks: [Track] = [],
+        tracks: [Track]
+    ) {
         sections = [
             HomeSection(title: "最近播放", tracks: recentlyPlayed),
             HomeSection(title: "最近添加", tracks: recentlyAdded),
+            HomeSection(title: "喜欢的歌曲", tracks: favoriteTracks),
             HomeSection(title: "已下载", tracks: tracks.filter(\.isAvailableOffline))
         ]
     }

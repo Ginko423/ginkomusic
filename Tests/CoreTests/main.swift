@@ -2,5 +2,5 @@ import Foundation
 
 await runTests(
     musicDomainTests + libraryCoreTests + playerCoreTests
-        + storageAndSourceTests + presentationTests
+        + storageAndSourceTests + presentationTests + persistenceTests
 )

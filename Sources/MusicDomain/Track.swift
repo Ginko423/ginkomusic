@@ -46,6 +46,7 @@ public struct Track: Identifiable, Hashable, Codable, Sendable {
     public var duration: TimeInterval
     public var artworkURL: URL?
     public var localFile: LocalAudioFile?
+    public var lyricsRelativePath: String?
     public var userOverrides: UserTrackOverrides
 
     public init(
@@ -57,6 +58,7 @@ public struct Track: Identifiable, Hashable, Codable, Sendable {
         duration: TimeInterval = 0,
         artworkURL: URL? = nil,
         localFile: LocalAudioFile? = nil,
+        lyricsRelativePath: String? = nil,
         userOverrides: UserTrackOverrides = .init()
     ) {
         self.id = id
@@ -67,6 +69,7 @@ public struct Track: Identifiable, Hashable, Codable, Sendable {
         self.duration = duration
         self.artworkURL = artworkURL
         self.localFile = localFile
+        self.lyricsRelativePath = lyricsRelativePath
         self.userOverrides = userOverrides
     }
 
@@ -88,11 +91,47 @@ public struct Track: Identifiable, Hashable, Codable, Sendable {
         localFile != nil
     }
 
+    public var linkedArtists: [Artist] {
+        artists.map {
+            Artist(
+                id: stableNavigationID("artist:\($0.id ?? $0.name)"),
+                sourceID: $0.id,
+                name: $0.name
+            )
+        }
+    }
+
+    public var linkedAlbum: Album? {
+        guard let album else { return nil }
+        return Album(
+            id: stableNavigationID("album:\(album.id ?? album.title)"),
+            sourceID: album.id,
+            title: album.title,
+            artists: artists,
+            artworkURL: artworkURL
+        )
+    }
+
     public func applying(_ overrides: UserTrackOverrides) -> Track {
         var copy = self
         copy.userOverrides = overrides
         return copy
     }
+}
+
+private func stableNavigationID(_ value: String) -> UUID {
+    func fnv1a(_ bytes: some Sequence<UInt8>, seed: UInt64) -> UInt64 {
+        bytes.reduce(seed) { hash, byte in
+            (hash ^ UInt64(byte)) &* 1_099_511_628_211
+        }
+    }
+
+    let bytes = Array(value.utf8)
+    let high = fnv1a(bytes, seed: 14_695_981_039_346_656_037)
+    let low = fnv1a(bytes.reversed(), seed: 10_995_116_282_11)
+    let raw = String(format: "%016llx%016llx", high, low)
+    let uuid = "\(raw.prefix(8))-\(raw.dropFirst(8).prefix(4))-\(raw.dropFirst(12).prefix(4))-\(raw.dropFirst(16).prefix(4))-\(raw.dropFirst(20))"
+    return UUID(uuidString: uuid)!
 }
 
 private extension String {

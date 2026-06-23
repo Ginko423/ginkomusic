@@ -53,6 +53,17 @@ public struct PlaybackQueue: Sendable {
     }
 
     @discardableResult
+    public mutating func advanceManually(
+        mode: PlaybackMode,
+        randomIndex: ((Range<Int>) -> Int)? = nil
+    ) -> Track? {
+        advance(
+            mode: mode == .repeatOne ? .repeatAll : mode,
+            randomIndex: randomIndex
+        )
+    }
+
+    @discardableResult
     public mutating func previous() -> Track? {
         guard !tracks.isEmpty else { return nil }
         let index = currentIndex ?? 0

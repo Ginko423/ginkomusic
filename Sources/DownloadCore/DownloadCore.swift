@@ -51,6 +51,7 @@ public struct DownloadRecord: Identifiable, Codable, Hashable, Sendable {
     public var totalBytes: Int64?
     public var resumeData: Data?
     public var relativePath: String?
+    public var expectedChecksum: String?
     public var errorMessage: String?
 
     public init(id: UUID = UUID(), trackID: UUID, requestedQuality: AudioQuality) {

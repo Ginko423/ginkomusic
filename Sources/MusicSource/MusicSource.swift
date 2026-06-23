@@ -23,6 +23,16 @@ public struct StreamResource: Hashable, Sendable {
     }
 }
 
+public struct LyricResource: Hashable, Sendable {
+    public var original: String
+    public var translation: String?
+
+    public init(original: String, translation: String? = nil) {
+        self.original = original
+        self.translation = translation
+    }
+}
+
 public protocol MusicSourceClient: Sendable {
     func search(_ query: String, limit: Int) async throws -> [Track]
     func artist(id: String) async throws -> ArtistDetail
@@ -278,16 +288,29 @@ public actor NeteaseMusicSourceClient<Transport: HTTPTransport>: MusicSourceClie
         let json = #"{"ids":"[\"\#(sourceID)\"]","level":"\#(escape(quality))","encodeType":"mp3"}"#
         let data = try await request(path: "/api/song/enhance/player/url/v1", json: json)
         let response = try JSONDecoder().decode(StreamResponse.self, from: data)
-        guard let item = response.data.first, let url = URL(string: item.url ?? "") else {
+        guard let item = response.data.first, let rawURL = URL(string: item.url ?? "") else {
             throw MusicSourceError.unavailable
         }
+        var components = URLComponents(url: rawURL, resolvingAgainstBaseURL: false)
+        if components?.scheme == "http" {
+            components?.scheme = "https"
+        }
+        guard let url = components?.url else { throw MusicSourceError.invalidResponse }
         return StreamResource(url: url, quality: item.level ?? quality, size: item.size, md5: item.md5)
     }
 
     public func lyrics(for sourceID: String) async throws -> String {
+        try await lyricResource(for: sourceID).original
+    }
+
+    public func lyricResource(for sourceID: String) async throws -> LyricResource {
         let json = #"{"id":\#(sourceID),"lv":-1,"kv":-1,"tv":-1,"yv":-1}"#
         let data = try await request(path: "/api/song/lyric", json: json)
-        return try JSONDecoder().decode(LyricResponse.self, from: data).lrc?.lyric ?? ""
+        let response = try JSONDecoder().decode(LyricResponse.self, from: data)
+        return LyricResource(
+            original: response.lrc?.lyric ?? "",
+            translation: response.tlyric?.lyric
+        )
     }
 
     private func request(path: String, json: String) async throws -> Data {
@@ -342,6 +365,7 @@ public actor NeteaseMusicSourceClient<Transport: HTTPTransport>: MusicSourceClie
 
     private struct LyricResponse: Decodable {
         let lrc: LRC?
+        let tlyric: LRC?
         struct LRC: Decodable { let lyric: String }
     }
 }
